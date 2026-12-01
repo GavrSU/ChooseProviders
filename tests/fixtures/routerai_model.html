@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>
+  (function () {
+    try {
+      var pref = localStorage.getItem('theme');
+      var resolved = (pref === 'light' || pref === 'dark')
+        ? pref
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', resolved);
+    } catch (e) {}
+    // Сплэш до применения основного CSS: без JS класс не ставится и страница
+    // грузится как обычно; таймаут страхует от вечной заглушки, если CSS не доехал.
+    document.documentElement.classList.add('assets-loading');
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('assets-loading');
+    }, 10000);
+  })();
+</script>
+<style>
+  html.assets-loading body > * { display: none !important; }
+  html.assets-loading body::before {
+    content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 9998; background: #fff;
+  }
+  html.assets-loading body::after {
+    content: ""; position: fixed; top: 50%; left: 50%; width: 48px; height: 48px;
+    margin: -24px 0 0 -24px; z-index: 9999; border-radius: 50%;
+    border: 4px solid #d7dbec; border-top-color: #2d67f6;
+    animation: splash-spin .8s linear infinite, splash-fade .3s ease .25s backwards;
+  }
+  html[data-theme="dark"].assets-loading body::before { background: #131a2c; }
+  html[data-theme="dark"].assets-loading body::after { border-color: #35426a; border-top-color: #2d67f6; }
+  @keyframes splash-spin { to { transform: rotate(360deg); } }
+  @keyframes splash-fade { from { opacity: 0; } }
+</style>
+<title>DeepSeek V4.1 Flash 1017 — API в России, цены в рублях | RouterAI</title>
+<meta content="Подключите DeepSeek V4.1 Flash 1017 через единый API. Оплата в рублях. Стабильный доступ для разработчиков и бизнеса." name="description">
+<meta content="index, follow" name="robots">
+<meta content="DeepSeek V4.1 Flash 1017 — API в России, цены в рублях | RouterAI" property="og:title">
+<meta content="Подключите DeepSeek V4.1 Flash 1017 через единый API. Оплата в рублях. Стабильный доступ для разработчиков и бизнеса." property="og:description">
+<meta content="website" property="og:type">
+<meta content="RouterAI" property="og:site_name">
+<meta content="ru_RU" property="og:locale">
+<meta content="https://assets.routerai.ru/assets/common/og-1982be3c.png" property="og:image">
+<link href="https://routerai.ru/models/deepseek/deepseek-v4.1-flash-1017" rel="canonical">
+<meta content="https://routerai.ru/models/deepseek/deepseek-v4.1-flash-1017" property="og:url">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="DeepSeek V4.1 Flash 1017 — API в России, цены в рублях | RouterAI" name="twitter:title">
+<meta content="Подключите DeepSeek V4.1 Flash 1017 через единый API. Оплата в рублях. Стабильный доступ для разработчиков и бизнеса." name="twitter:description">
+<meta content="https://assets.routerai.ru/assets/common/og-1982be3c.png" name="twitter:image">
+<link href="https://routerai.ru/feed.xml" rel="alternate" title="RouterAI — все публикации" type="application/rss+xml">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="yes" name="mobile-web-app-capable">
+<link href="/icon.svg" rel="icon" type="image/svg+xml">
+<link href="/icon.png" rel="icon" sizes="192x192" type="image/png">
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+<link href="/manifest.json" rel="manifest">
+<meta content="false" name="turbo-prefetch">
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="FiMTEZNaNq-vgLdMQKl2_3gDYcuQuAS2WQy1rtJf4xUZ5DN3SpeERq0Q498I4UYndmgggIlYbEtG5FKlYIQncg" />
+
+<meta name="action-cable-url" content="/cable" />
+<link as="font" crossorigin="anonymous" href="https://assets.routerai.ru/assets/Inter-Regular-dd7d9ebc.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="anonymous" href="https://assets.routerai.ru/assets/Inter-Medium-6f60f9d2.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="anonymous" href="https://assets.routerai.ru/assets/Inter-Bold-87c55006.woff2" rel="preload" type="font/woff2">
+<link as="font" crossorigin="anonymous" href="https://assets.routerai.ru/assets/icons/icons-578e967e.woff" rel="preload" type="font/woff">
+<link rel="stylesheet" href="https://assets.routerai.ru/assets/application-88f00dd7.css" data-turbo-track="reload" onload="this.onload=null;document.documentElement.classList.remove(&#39;assets-loading&#39;)" onerror="document.documentElement.classList.remove(&#39;assets-loading&#39;)" />
+<script src="https://assets.routerai.ru/assets/application-7a2d65c2.js" data-turbo-track="reload" type="module"></script>
+<link as="style" fetchpriority="low" href="https://chat.99p.ru/static/webchat-widget.css" onload="this.onload=null;this.rel=&#39;stylesheet&#39;" rel="preload">
+<noscript>
+<link href="https://chat.99p.ru/static/webchat-widget.css" rel="stylesheet">
+</noscript>
+<script defer fetchpriority="low" src="https://chat.99p.ru/static/webchat-widget.js"></script>
+<!-- /Google Search Console -->
+<meta content="GICAmg0EvGCfEIUl4HIuSJrDneLZdQl9yCAoTy5UZ1U" name="google-site-verification">
+<!-- / Yandex Webmaster -->
+<meta content="def50e0ccf4219fb" name="yandex-verification">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RouterAI","url":"https://routerai.ru","logo":"https://routerai.ru/icon.png","sameAs":["https://t.me/routerai_news"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org/","@type":"SoftwareApplication","name":"DeepSeek V4.1 Flash 1017 (API)","description":"DeepSeek V4.1 Flash 1017 — это снимок DeepSeek V4.1 Flash от 17 октября 2026 года, предоставляемый DeepSeek под именем модели API `deepseek-flash`. V4.1 Flash — это разреженная модель смеси экспертов от DeepSeek и первая, построенная на архитектуре Causal Encoder-Decoder (CED) компании. Она активирует 8 миллиардов параметров на входе и 16 миллиардов на выходе из основного блока с 552 миллиардами параметров, асимметричное разделение, которое сохраняет низкие вычислительные затраты на токен относительно общего размера модели. Понимание изображений является естественной частью архитектуры, с визуальными и текстовыми встраиваниями, обученными совместно с самого начала предобучения, а не добавленными впоследствии, как в более ранней экспериментальной версии V4 Flash Vision Exp.\n\nОна подходит для кодирования, работы с терминалом и использования агентами на компьютере, а также для задач с длинным горизонтом, которые должны выполняться до завершения на протяжении многих шагов и анализа с длинным контекстом. Сжатое кеширование KV сокращает объем памяти кеша примерно до четверти от предыдущего поколения Flash, значительно снижая затраты на агентные рабочие нагрузки. DeepSeek позиционирует её как экономичный уровень семейства V4.1 и сообщает, что она превосходит V4 Pro по производительности, скорости и времени выполнения задач.","brand":{"@type":"Brand","name":"DeepSeek"},"url":"https://routerai.ru/models/deepseek/deepseek-v4.1-flash-1017","offers":{"@type":"AggregateOffer","priceCurrency":"RUB","lowPrice":"5","highPrice":"12","offerCount":46,"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"RouterAI"},"description":"Цена за 1 млн токенов: вход 5 ₽, выход 12 ₽"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://routerai.ru"},{"@type":"ListItem","position":2,"name":"Каталог моделей","item":"https://routerai.ru/models"},{"@type":"ListItem","position":3,"name":"DeepSeek V4.1 Flash 1017","item":"https://routerai.ru/models/deepseek/deepseek-v4.1-flash-1017"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Работает ли DeepSeek V4.1 Flash 1017 из России без VPN?","acceptedAnswer":{"@type":"Answer","text":"Да. Прямой доступ через веб-чат и API RouterAI — без VPN, прокси и зарубежных карт, оплата в рублях."}},{"@type":"Question","name":"Сколько стоит DeepSeek V4.1 Flash 1017?","acceptedAnswer":{"@type":"Answer","text":"Вход — 4,71 ₽ за 1 млн токенов, выход — 11 ₽ за 1 млн токенов. Списывается только фактическое использование, без подписки."}},{"@type":"Question","name":"Какой контекст у DeepSeek V4.1 Flash 1017?","acceptedAnswer":{"@type":"Answer","text":"Контекстное окно — 1M токенов на запрос, длина ответа — до 393K токенов."}},{"@type":"Question","name":"Поддерживает ли DeepSeek V4.1 Flash 1017 вызов инструментов?","acceptedAnswer":{"@type":"Answer","text":"Да: модель вызывает функции (параметр tools) и умеет отвечать по строгой JSON-схеме — через API в формате OpenAI."}},{"@type":"Question","name":"Что с данными в запросах к DeepSeek V4.1 Flash 1017?","acceptedAnswer":{"@type":"Answer","text":"Содержимое запросов RouterAI передаёт только провайдеру модели для обработки и не использует для обучения моделей. Email, телефон и платёжные данные провайдерам не передаются, учётные данные хранятся на серверах в России. Подробности: https://routerai.ru/terms/privacy"}},{"@type":"Question","name":"Чем RouterAI отличается от сервиса DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"Один ключ и единый баланс в рублях для всех моделей каталога, API в формате OpenAI, а при сбое провайдера запрос автоматически уходит к одному из 46 остальных."}}]}</script>
+
+</head>
+<body class="models-layout" data-user-id="">
+<header class="header" uk-sticky="sel-target: .uk-navbar-container; cls-active: uk-navbar-sticky">
+<div class="header__container">
+<div class="header__mobile-nav-container">
+<div class="header__mobile-nav">
+<div class="uk-navbar-left mobile-nav">
+<button aria-controls="mobile-menu-content" aria-expanded="false" class="mobile-nav__menu-btn" data-action="click-&gt;burger#toggle" data-controller="burger" type="button">
+<svg class="ham hamRotate ham4" height="100%" viewBox="0 0 100 100" width="100%">
+<path class="line top" d="m 70,33 h -40 c 0,0 -8.5,-0.149796 -8.5,8.5 0,8.649796 8.5,8.5 8.5,8.5 h 20 v -20"></path>
+<path class="line middle" d="m 70,50 h -40"></path>
+<path class="line bottom" d="m 30,67 h 40 c 0,0 8.5,0.149796 8.5,-8.5 0,-8.649796 -8.5,-8.5 -8.5,-8.5 h -20 v 20"></path>
+</svg>
+</button>
+<div class="uk-navbar-dropdown mobile-nav__dropdown" uk-drop="mode: click; target: !.mobile-nav; stretch: true; flip: false; bg-scroll: false; animation: uk-animation-slide-top-small; duration: 300">
+<div class="mobile-nav__content">
+<nav class="header-nav">
+<ul class="header-nav__list">
+<li class="uk-inline header-nav__dropdown-wrapper" data-action="click-&gt;header-nav-dropdown#toggle" data-controller="header-nav-dropdown">
+<div class="header-nav__link header-nav__link_with-dropdown c-text c-text_medium animate-link">
+<span class="animate-line">Возможности</span>
+<i class="fi fi-chevron-down"></i>
+</div>
+<div class="header-nav__dropdown">
+<div class="header-nav__dropdown-content">
+<a class="header-nav__dropdown-link uk-button" href="/vibe-coding">Вайб-кодинг</a>
+<a class="header-nav__dropdown-link uk-button" href="/enterprise">Корпоративным клиентам</a>
+<a class="header-nav__dropdown-link uk-button" href="/teams">Командный доступ к ИИ</a>
+<a class="header-nav__dropdown-link uk-button" href="/ai-video">Генерация видео</a>
+<a class="header-nav__dropdown-link uk-button" href="/openrouter">Замена Openrouter</a>
+<a class="header-nav__dropdown-link uk-button" href="/ai-providers">Поставщикам LLM</a>
+</div>
+</div>
+</li>
+<li>
+<a class="header-nav__link c-text c-text_medium animate-link header-nav__link_active" href="/models"><span class="animate-line">Модели и цены</span>
+</a></li>
+<li>
+<a class="header-nav__link c-text c-text_medium animate-link" data-turbo="false" href="/chat"><span class="animate-line">Чат</span>
+</a></li>
+<li>
+<a class="header-nav__link c-text c-text_medium animate-link" data-turbo="false" href="/docs"><span class="animate-line">Разработчикам</span>
+</a></li>
+</ul>
+</nav>
+
+<div class="mobile-nav__section">
+<a class="mobile-nav__text c-text c-text_gray" href="mailto:support@routerai.ru">support@routerai.ru</a>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<div class="header__logo"><a class="logo" href="/"><img alt="RouterAI" class="logo__img" src="https://assets.routerai.ru/assets/common/new-logo-ecde5fe7.svg" /></a>
+</div>
+<div class="header__nav">
+<nav class="header-nav">
+<ul class="header-nav__list">
+<li class="uk-inline header-nav__dropdown-wrapper" data-action="click-&gt;header-nav-dropdown#toggle" data-controller="header-nav-dropdown">
+<div class="header-nav__link header-nav__link_with-dropdown c-text c-text_medium animate-link">
+<span class="animate-line">Возможности</span>
+<i class="fi fi-chevron-down"></i>
+</div>
+<div class="header-nav__dropdown">
+<div class="header-nav__dropdown-content">
+<a class="header-nav__dropdown-link uk-button" href="/vibe-coding">Вайб-кодинг</a>
+<a class="header-nav__dropdown-link uk-button" href="/enterprise">Корпоративным клиентам</a>
+<a class="header-nav__dropdown-link uk-button" href="/teams">Командный доступ к ИИ</a>
+<a class="header-nav__dropdown-link uk-button" href="/ai-video">Генерация видео</a>
+<a class="header-nav__dropdown-link uk-button" href="/openrouter">Замена Openrouter</a>
+<a class="header-nav__dropdown-link uk-button" href="/ai-providers">Поставщикам LLM</a>
+</div>
+</div>
+</li>
+<li>
+<a class="header-nav__link c-text c-text_medium animate-link header-nav__link_active" href="/models"><span class="animate-line">Модели и цены</span>
+</a></li>
+<li>
+<a class="header-nav__link c-text c-text_medium animate-link" data-turbo="false" href="/chat"><span class="animate-line">Чат</span>
+</a></li>
+<li>
+<a class="header-nav__link c-text c-text_medium animate-link" data-turbo="false" href="/docs"><span class="animate-line">Разработчикам</span>
+</a></li>
+</ul>
+</nav>
+
+</div>
+<div class="header__user-controls header__user-controls_guest" data-controller="theme">
+<button aria-label="Переключить тему" class="theme-toggle" data-action="click-&gt;theme#toggle" title="Переключить тему" type="button">
+<svg class="theme-toggle__icon" data-theme-target="sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+</svg>
+<svg class="theme-toggle__icon" data-theme-target="moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+</svg>
+<svg class="theme-toggle__icon" data-theme-target="auto" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+<rect height="13" rx="2" width="19" x="2.5" y="4"></rect>
+<path d="M8 21h8M12 17v4"></path>
+</svg>
+</button>
+
+<a data-turbo-frame="auth_frame" class="uk-button custom-btn custom-btn_primary user-account__entry-btn" onclick="if (typeof window.openAuthModal === &#39;function&#39;) { window.openAuthModal(event, &#39;/users/sign_in&#39;); return false; } return true;" href="/users/sign_in">Вход
+</a></div>
+</div>
+</header>
+<div class="uk-modal uk-flex-top" data-controller="auth-modal" id="auth-modal" uk-modal="">
+<div class="modal__dialog modal__dialog_entry-big uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+<turbo-frame data-auth-modal-target="frame" data-loading-text="Загрузка..." id="auth_frame"><div class="uk-text-center uk-padding">
+<p>Загрузка...</p>
+</div>
+</turbo-frame><button class="modal__close uk-modal-close-default" type="button" uk-close="">
+<i class="fi fi-close-small"></i>
+</button>
+</div>
+</div>
+
+
+<main class="models-layout__main">
+<div class="model">
+<section class="model-hero" id="overview">
+<div aria-hidden="true" class="model-hero__decor">
+<span class="model-hero__glow model-hero__glow_cyan"></span>
+<span class="model-hero__glow model-hero__glow_pink"></span>
+<span class="model-hero__shape"></span>
+</div>
+<div class="model-hero__container">
+<nav aria-label="Хлебные крошки" class="model-hero__breadcrumbs">
+<a class="model-hero__crumb" href="/models">Каталог моделей</a>
+<span aria-hidden="true" class="model-hero__crumb-sep">/</span>
+<a class="model-hero__crumb" rel="nofollow" href="/models?authors%5B%5D=64">DeepSeek</a>
+<span aria-hidden="true" class="model-hero__crumb-sep">/</span>
+<span class="model-hero__crumb model-hero__crumb_current">DeepSeek V4.1 Flash 1017</span>
+</nav>
+<div class="model-hero__body">
+<div class="model-hero__main">
+<div class="model-hero__title-row">
+<h1 class="model-hero__title">DeepSeek V4.1 Flash 1017</h1>
+</div>
+<dl class="model-hero__facts">
+<div class="model-hero__fact">
+<dt class="model-hero__fact-label">Разработчик:</dt>
+<dd class="model-hero__fact-value">DeepSeek</dd>
+</div>
+<div class="model-hero__fact">
+<dt class="model-hero__fact-label">Релиз:</dt>
+<dd class="model-hero__fact-value">
+<time datetime="2026-10-17">17 октября 2026</time>
+</dd>
+</div>
+<div class="model-hero__fact" data-controller="copy">
+<dt class="model-hero__fact-label">Идентификатор:</dt>
+<dd class="model-hero__fact-value">
+<code class="model-hero__id" data-copy-target="input">deepseek/deepseek-v4.1-flash-1017</code>
+<button aria-label="Скопировать идентификатор" class="model-hero__copy" data-action="click-&gt;copy#copyText" title="Скопировать идентификатор" type="button">
+<i class="fi fi-copy-second"></i>
+</button>
+</dd>
+</div>
+</dl>
+<p class="model-hero__note">
+Также доступна под алиасом
+<a class="model-hero__note-link text-link" href="/models/~deepseek/deepseek-v4-flash-latest">~deepseek/deepseek-v4-flash-latest</a>
+ — он всегда указывает на актуальную версию.
+</p>
+<div class="model-hero__actions">
+<a data-turbo="false" class="uk-button custom-btn custom-btn_primary model-hero__action" href="/chat?models=deepseek%2Fdeepseek-v4.1-flash-1017"><i class="fi fi-chat-small model-hero__action-icon"></i>
+Открыть в чате
+</a><a class="uk-button custom-btn custom-btn_secondary model-hero__action" href="#api"><i class="fi fi-tag model-hero__action-icon model-hero__action-icon_accent"></i>
+Подключить по API
+</a><a class="uk-button custom-btn custom-btn_secondary model-hero__action" href="#comparison"><i class="fi fi-statistics model-hero__action-icon model-hero__action-icon_accent"></i>
+Сравнить
+</a><form target="_blank" class="model-hero__action-form" method="post" action="/user_telegram_bots/create_with_model"><button class="uk-button custom-btn custom-btn_secondary model-hero__action" title="Подключить к Telegram-боту" aria-label="Подключить к Telegram-боту" type="submit"><i class="fi fi-paper-plane model-hero__action-icon model-hero__action-icon_accent"></i>
+Telegram-бот
+</button><input type="hidden" name="authenticity_token" value="hYGBEEngZRt8UlChDJDTzTfX03k9h--JiWlVC-xCaL2ROupQeUrtcVYHfm4BCT7-a7FTA_AendMIChspRCRNuw" autocomplete="off" /><input type="hidden" name="ai_model" value="deepseek/deepseek-v4.1-flash-1017" autocomplete="off" /></form></div>
+</div>
+<div class="model-hero__logo">
+<img alt="DeepSeek" class="model-hero__logo-img" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/fd1a3110bd545b0faa3774def8b2f16d.svg" />
+</div>
+</div>
+</div>
+</section>
+
+<nav aria-label="Разделы страницы модели" class="model-nav" data-controller="model-nav tabs-overflow" data-tabs-overflow-collapsed-class-value="model-nav_collapsed">
+<div class="model-nav__container">
+<select aria-label="Раздел страницы" class="model-nav__select" data-action="change-&gt;tabs-overflow#choose" data-tabs-overflow-target="select">
+<option>Цены</option>
+<option>Возможности</option>
+<option>Характеристики</option>
+<option>Сравнение</option>
+<option>Провайдеры (46)</option>
+<option>API</option>
+<option>Вопросы (6)</option>
+</select>
+<ul class="model-nav__list" data-tabs-overflow-target="list">
+<li class="model-nav__item">
+<a class="model-nav__link model-nav__link_active" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#prices">
+Цены
+</a>
+</li>
+<li class="model-nav__item">
+<a class="model-nav__link" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#capabilities">
+Возможности
+</a>
+</li>
+<li class="model-nav__item">
+<a class="model-nav__link" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#specs">
+Характеристики
+</a>
+</li>
+<li class="model-nav__item">
+<a class="model-nav__link" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#comparison">
+Сравнение
+</a>
+</li>
+<li class="model-nav__item">
+<a class="model-nav__link" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#providers">
+Провайдеры
+<span class="model-nav__count">46</span>
+</a>
+</li>
+<li class="model-nav__item">
+<a class="model-nav__link" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#api">
+API
+</a>
+</li>
+<li class="model-nav__item">
+<a class="model-nav__link" data-action="click-&gt;model-nav#go" data-model-nav-target="link" data-tabs-overflow-target="tab" href="#faq">
+Вопросы
+<span class="model-nav__count">6</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+
+<section class="model-section model-section_theme_white" id="prices">
+<div class="model-section__container">
+<div class="model-section__head">
+<h2 class="model-section__title">Цены DeepSeek V4.1 Flash 1017 в рублях — от 4,24 ₽ за 1 млн токенов</h2>
+<p class="model-section__lead">Доступно
+<b>46</b>
+провайдеров,
+цены от
+<b>4,24 ₽</b>
+до
+<b>271 ₽</b>
+за 1 млн токенов.
+<br>
+Провайдер подбирается автоматически — по доступности, затем по цене.
+</p>
+</div>
+<div class="model-prices">
+<div class="model-prices__card">
+<table class="model-prices__table">
+<thead>
+<tr class="model-prices__head">
+<th class="model-prices__head-cell" scope="col">Тип операции</th>
+<th class="model-prices__head-cell model-prices__head-cell_value" scope="col">
+Стоимость
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="model-prices__row model-prices__row_strong">
+<th class="model-prices__type" scope="row">
+<div class="model-prices__type-content">
+<div class="model-prices__type-container">
+<i aria-hidden="true" class="fi model-prices__icon fi-arrow-down-to-line"></i>
+<div class="model-prices__type-wrapper">
+<span class="model-prices__label">Вход</span>
+<span class="model-prices__unit">За 1 млн токенов</span>
+</div>
+</div>
+<button aria-label="Что такое «Вход»" class="model-prices__hint" type="button">
+<i class="fi fi-info model-prices__hint-icon"></i>
+</button>
+<div class="info-tooltip info-tooltip_small" uk-drop="mode: click; boundary: !.model-prices__card; pos: top-center; offset: 5">Токены, полученные и обработанные моделью при анализе пользовательского запроса и контекста. Включают текст сообщения, предыдущую историю диалога и все передаваемые данные.</div>
+</div>
+</th>
+<td class="model-prices__value">
+4,71 ₽
+</td>
+</tr>
+<tr class="model-prices__row model-prices__row_strong">
+<th class="model-prices__type" scope="row">
+<div class="model-prices__type-content">
+<div class="model-prices__type-container">
+<i aria-hidden="true" class="fi model-prices__icon fi-arrow-up-to-line"></i>
+<div class="model-prices__type-wrapper">
+<span class="model-prices__label">Выход</span>
+<span class="model-prices__unit">За 1 млн токенов</span>
+</div>
+</div>
+<button aria-label="Что такое «Выход»" class="model-prices__hint" type="button">
+<i class="fi fi-info model-prices__hint-icon"></i>
+</button>
+<div class="info-tooltip info-tooltip_small" uk-drop="mode: click; boundary: !.model-prices__card; pos: top-center; offset: 5">Токены, генерируемые моделью в виде ответа пользователю. Каждый символ, слово или часть ответа, созданные моделью, включаются в подсчёт выходных токенов.</div>
+</div>
+</th>
+<td class="model-prices__value">
+11 ₽
+</td>
+</tr>
+<tr class="model-prices__row">
+<th class="model-prices__type" scope="row">
+<div class="model-prices__type-content">
+<div class="model-prices__type-container">
+<i aria-hidden="true" class="fi model-prices__icon fi-database-down"></i>
+<div class="model-prices__type-wrapper">
+<span class="model-prices__label">Кэш: чтение</span>
+<span class="model-prices__unit">За 1 млн токенов</span>
+</div>
+</div>
+<button aria-label="Что такое «Кэш: чтение»" class="model-prices__hint" type="button">
+<i class="fi fi-info model-prices__hint-icon"></i>
+</button>
+<div class="info-tooltip info-tooltip_small" uk-drop="mode: click; boundary: !.model-prices__card; pos: top-center; offset: 5">Повторное использование кэшированного контента снижает затраты благодаря применению пониженного тарифа на эти токены.</div>
+</div>
+</th>
+<td class="model-prices__value">
+0,82 ₽
+</td>
+</tr>
+<tr class="model-prices__row">
+<th class="model-prices__type" scope="row">
+<div class="model-prices__type-content">
+<div class="model-prices__type-container">
+<i aria-hidden="true" class="fi model-prices__icon fi-database-up"></i>
+<div class="model-prices__type-wrapper">
+<span class="model-prices__label">Кэш: запись</span>
+<span class="model-prices__unit">не поддерживается</span>
+</div>
+</div>
+</div>
+</th>
+<td class="model-prices__value model-prices__value_muted">
+—
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="model-prices__footer">
+Цены провайдера
+<a class="model-prices__link" href="#providers">Sail Research</a>.
+Цены других провайдеров указаны в разделе
+<a class="model-prices__link model-prices__link_dotted" href="#providers">Провайдеры</a>.
+Цены в рублях могут меняться вместе с курсом валют.
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="model-section model-section_theme_tint" id="capabilities">
+<div class="model-section__container model-section__container_compact">
+<div class="model-section__head">
+<h2 class="model-section__title">Возможности DeepSeek V4.1 Flash 1017</h2>
+</div>
+<div class="model-about" data-controller="read-more">
+<div class="model-about__text model-about__text_clamped" data-read-more-target="text"><p>DeepSeek V4.1 Flash 1017 — это снимок DeepSeek V4.1 Flash от 17 октября 2026 года, предоставляемый DeepSeek под именем модели API <code>deepseek-flash</code>. V4.1 Flash — это разреженная модель смеси экспертов от DeepSeek и первая, построенная на архитектуре Causal Encoder-Decoder (CED) компании. Она активирует 8 миллиардов параметров на входе и 16 миллиардов на выходе из основного блока с 552 миллиардами параметров, асимметричное разделение, которое сохраняет низкие вычислительные затраты на токен относительно общего размера модели. Понимание изображений является естественной частью архитектуры, с визуальными и текстовыми встраиваниями, обученными совместно с самого начала предобучения, а не добавленными впоследствии, как в более ранней экспериментальной версии V4 Flash Vision Exp.</p>
+
+<p>Она подходит для кодирования, работы с терминалом и использования агентами на компьютере, а также для задач с длинным горизонтом, которые должны выполняться до завершения на протяжении многих шагов и анализа с длинным контекстом. Сжатое кеширование KV сокращает объем памяти кеша примерно до четверти от предыдущего поколения Flash, значительно снижая затраты на агентные рабочие нагрузки. DeepSeek позиционирует её как экономичный уровень семейства V4.1 и сообщает, что она превосходит V4 Pro по производительности, скорости и времени выполнения задач.</p>
+</div>
+<button class="model-about__more custom-btn custom-btn_white btn-with-icon btn-with-icon_expand" data-action="click-&gt;read-more#toggle" data-read-more-target="button" hidden type="button">
+<span data-read-more-target="label">Читать далее</span>
+<i class="fi fi-chevron-down model-about__more-icon" data-read-more-target="icon"></i>
+</button>
+</div>
+
+</div>
+</section>
+
+<section class="model-section model-section_theme_glow" id="specs">
+<div class="model-section__container model-section__container_compact">
+<div class="model-section__head">
+<h2 class="model-section__title">Характеристики DeepSeek V4.1 Flash 1017</h2>
+</div>
+<div class="model-specs">
+<div class="model-specs__heading">
+<ul class="model-specs__tags">
+<li class="model-specs__tag">MoE</li>
+<li class="model-specs__tag">552 млрд параметров</li>
+<li class="model-specs__tag">8 млрд активных параметров</li>
+</ul>
+<p class="model-specs__rating">
+<i aria-hidden="true" class="fi fi-ribbons model-specs__rating-icon"></i>
+<a class="model-specs__rating-link" title="Intelligence Index на рубль среди моделей каталога" href="#comparison">Топ 4 % по эффективности</a>
+</p>
+</div>
+<div class="model-specs__grid">
+<div class="model-specs__card">
+<div class="model-specs__card-head">
+<h3 class="model-specs__card-title">Контекстное окно</h3>
+<span aria-hidden="true" class="model-specs__card-icon model-specs__card-icon_tone_cyan">
+<i class="fi model-specs__card-icon-glyph fi-repeat"></i>
+</span>
+</div>
+<dl class="model-specs__rows">
+<div class="model-specs__row">
+<dt class="model-specs__row-label">
+<i aria-hidden="true" class="fi model-specs__row-icon fi-message-circle-more"></i>
+Всего
+</dt>
+<dd class="model-specs__row-value">
+<b class="model-specs__row-number">1M</b>
+токенов
+</dd>
+</div>
+<div class="model-specs__row">
+<dt class="model-specs__row-label">
+<i aria-hidden="true" class="fi model-specs__row-icon fi-download model-specs__row-icon_flip"></i>
+На выход
+</dt>
+<dd class="model-specs__row-value">
+<b class="model-specs__row-number">393K</b>
+токенов
+</dd>
+</div>
+</dl>
+</div>
+
+<div class="model-specs__card">
+<div class="model-specs__card-head">
+<h3 class="model-specs__card-title">Скорость генерации</h3>
+<span aria-hidden="true" class="model-specs__card-icon model-specs__card-icon_tone_amber">
+<i class="fi model-specs__card-icon-glyph fi-lightning"></i>
+</span>
+</div>
+<dl class="model-specs__rows">
+<div class="model-specs__row">
+<dt class="model-specs__row-label">
+<i aria-hidden="true" class="fi model-specs__row-icon fi-astroid"></i>
+Генерация
+</dt>
+<dd class="model-specs__row-value">
+<b class="model-specs__row-number">157</b>
+ток/с
+</dd>
+</div>
+<div class="model-specs__row">
+<dt class="model-specs__row-label">
+<i aria-hidden="true" class="fi model-specs__row-icon fi-clock"></i>
+Отклик
+</dt>
+<dd class="model-specs__row-value">
+<b class="model-specs__row-number">0,9</b>
+с
+</dd>
+</div>
+</dl>
+</div>
+
+<div class="model-specs__card">
+<div class="model-specs__card-head">
+<h3 class="model-specs__card-title">Модальности</h3>
+<span aria-hidden="true" class="model-specs__card-icon model-specs__card-icon_tone_violet">
+<i class="fi fi-arrow-up-from-dot model-specs__card-icon-glyph"></i>
+</span>
+</div>
+<dl class="model-specs__rows">
+<div class="model-specs__row">
+<dt class="model-specs__row-label">
+<i aria-hidden="true" class="fi model-specs__row-icon fi-arrow-down-to-line"></i>
+Вход
+</dt>
+<dd class="model-specs__badges">
+<span class="model-specs__badge model-specs__badge_input">Текст</span>
+<span class="model-specs__badge model-specs__badge_input">Изображения</span>
+</dd>
+</div>
+<div class="model-specs__row">
+<dt class="model-specs__row-label">
+<i aria-hidden="true" class="fi model-specs__row-icon fi-arrow-up-to-line"></i>
+Выход
+</dt>
+<dd class="model-specs__badges">
+<span class="model-specs__badge model-specs__badge_output">Текст</span>
+</dd>
+</div>
+</dl>
+</div>
+</div>
+<div class="model-specs__features">
+<span class="model-specs__features-label">Поддерживает:</span>
+<ul class="model-specs__chips">
+<li class="model-specs__chip">Режим рассуждений</li>
+<li class="model-specs__chip">Вызов инструментов</li>
+<li class="model-specs__chip">Структурированный вывод</li>
+<li class="model-specs__chip">Кэш промпта</li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="model-section model-section_theme_tint" id="comparison">
+<div class="model-section__container">
+<div class="model-section__head">
+<h2 class="model-section__title">Сравнение DeepSeek V4.1 Flash 1017 с другими нейросетями: бенчмарки и рейтинг</h2>
+<p class="model-section__lead">Независимые замеры, а не цифры из пресс-релиза: место в рейтинге, сравнение с моделями класса и сколько интеллекта вы получаете за рубль.</p>
+</div>
+<div class="model-compare">
+<div class="model-compare__cards">
+<div class="model-compare__stat model-compare__stat_ranked">
+<span class="model-compare__stat-label">Intelligence Index</span>
+<span class="model-compare__stat-value">32,6</span>
+<span class="model-compare__stat-note"><b>№ 32</b> из 132 — выше 76 % моделей</span>
+<div aria-hidden="true" class="model-compare__bars">
+<span class="model-compare__bar model-compare__bar_passed" style="height: 8%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 10%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 11%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 12%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 14%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 16%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 20%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 22%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 24%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 28%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 33%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 36%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 40%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 41%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 43%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 46%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 49%"></span>
+<span class="model-compare__bar model-compare__bar_passed" style="height: 53%"></span>
+<span class="model-compare__bar model-compare__bar_current" style="height: 56%"></span>
+<span class="model-compare__bar" style="height: 62%"></span>
+<span class="model-compare__bar" style="height: 66%"></span>
+<span class="model-compare__bar" style="height: 72%"></span>
+<span class="model-compare__bar" style="height: 84%"></span>
+<span class="model-compare__bar" style="height: 93%"></span>
+</div>
+<div class="model-compare__axis">
+<span class="model-compare__axis-tick">слабее</span>
+<span class="model-compare__axis-tick">все модели каталога</span>
+<span class="model-compare__axis-tick">умнее →</span>
+</div>
+</div>
+
+<div class="model-compare__stat">
+<span class="model-compare__stat-label">Цена ↔ Интеллект</span>
+<span class="model-compare__stat-value">топ 4 %</span>
+<span class="model-compare__stat-note">индекс 32,6 при <b>8 ₽</b> за 1М токенов</span>
+<div aria-hidden="true" class="model-compare__bars">
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 11%"></span>
+<span class="model-compare__bar" style="height: 33%"></span>
+<span class="model-compare__bar" style="height: 28%"></span>
+<span class="model-compare__bar" style="height: 28%"></span>
+<span class="model-compare__bar" style="height: 33%"></span>
+<span class="model-compare__bar" style="height: 67%"></span>
+<span class="model-compare__bar" style="height: 28%"></span>
+<span class="model-compare__bar" style="height: 83%"></span>
+<span class="model-compare__bar" style="height: 39%"></span>
+<span class="model-compare__bar" style="height: 100%"></span>
+<span class="model-compare__bar" style="height: 44%"></span>
+<span class="model-compare__bar" style="height: 39%"></span>
+<span class="model-compare__bar" style="height: 33%"></span>
+<span class="model-compare__bar" style="height: 33%"></span>
+<span class="model-compare__bar" style="height: 22%"></span>
+<span class="model-compare__bar" style="height: 22%"></span>
+<span class="model-compare__bar" style="height: 33%"></span>
+<span class="model-compare__bar" style="height: 17%"></span>
+<span class="model-compare__bar" style="height: 11%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar model-compare__bar_current" style="height: 17%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+</div>
+<div class="model-compare__axis">
+<span class="model-compare__axis-tick">хуже</span>
+<span class="model-compare__axis-tick">все модели каталога</span>
+<span class="model-compare__axis-tick">лучше →</span>
+</div>
+</div>
+
+<div class="model-compare__stat">
+<span class="model-compare__stat-label">Скорость генерации</span>
+<span class="model-compare__stat-value">157 ток/с</span>
+<span class="model-compare__stat-note">быстрее <b>76 %</b> моделей, медиана — 104</span>
+<div aria-hidden="true" class="model-compare__bars">
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 40%"></span>
+<span class="model-compare__bar" style="height: 40%"></span>
+<span class="model-compare__bar" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 100%"></span>
+<span class="model-compare__bar" style="height: 80%"></span>
+<span class="model-compare__bar" style="height: 60%"></span>
+<span class="model-compare__bar" style="height: 100%"></span>
+<span class="model-compare__bar" style="height: 80%"></span>
+<span class="model-compare__bar" style="height: 40%"></span>
+<span class="model-compare__bar" style="height: 80%"></span>
+<span class="model-compare__bar" style="height: 40%"></span>
+<span class="model-compare__bar model-compare__bar_current" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 60%"></span>
+<span class="model-compare__bar" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 20%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 6%"></span>
+<span class="model-compare__bar" style="height: 60%"></span>
+</div>
+<div class="model-compare__axis">
+<span class="model-compare__axis-tick">0</span>
+<span class="model-compare__axis-tick">все модели каталога</span>
+<span class="model-compare__axis-tick">≥ 271 ток/с</span>
+</div>
+</div>
+
+</div>
+<div class="model-compare__board" data-compare-rows-autocomplete-url-value="/models/autocomplete" data-compare-rows-columns-value="{&quot;aa_intelligence_index&quot;:true,&quot;aa_coding_index&quot;:true,&quot;scicode&quot;:true,&quot;gpqa_diamond&quot;:true,&quot;hle&quot;:true,&quot;output_speed&quot;:true,&quot;ttft&quot;:false,&quot;price&quot;:false}" data-compare-rows-row-url-value="/models/deepseek/deepseek-v4.1-flash-1017/compare_row" data-controller="compare-rows">
+<div class="model-compare__table-head">
+<div class="model-compare__table-title-wrapper">
+<img alt="" class="model-compare__table-icon" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/fd1a3110bd545b0faa3774def8b2f16d.svg" />
+<h3 class="model-compare__table-title">
+DeepSeek V4.1 Flash 1017
+<span class="model-compare__table-sub">и модели его класса</span>
+</h3>
+</div>
+<div class="model-compare__add">
+<button class="model-compare__add-button" data-action="click-&gt;compare-rows#openSearch" data-compare-rows-target="addButton" type="button">
+<i class="fi fi-statistics model-compare__add-icon"></i>
+Добавить к сравнению
+</button>
+<div class="model-compare__search" data-compare-rows-target="search" hidden>
+<input aria-label="Найти модель для сравнения" autocomplete="off" class="model-compare__search-input" data-action="input-&gt;compare-rows#search keydown-&gt;compare-rows#keydown" data-compare-rows-target="input" placeholder="Найти модель…" type="search">
+<ul class="model-compare__results" data-compare-rows-target="results" hidden></ul>
+</div>
+</div>
+</div>
+<div class="model-compare__card">
+<table class="model-compare__table">
+<thead>
+<tr class="model-compare__head">
+<th class="model-compare__head-cell" scope="col">Модель</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">Intelligence</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">Coding</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">SciCode</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">GPQA</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">HLE</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">Скорость</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">Отклик</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">Цена</th>
+<th class="model-compare__head-cell model-compare__head-cell_value" scope="col">Убрать</th>
+</tr>
+</thead>
+<tbody data-compare-rows-target="body">
+<tr class="model-compare__row" data-added="false" data-compare-rows-target="row" data-model="google/gemini-3.5-flash">
+<th class="model-compare__model" scope="row">
+<img alt="" class="model-compare__model-icon" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/8a17306185aca8e70cf3b549841bf383.svg" />
+<span class="model-compare__model-text">
+<a class="model-compare__model-name model-compare__model-name_link" href="/models/google/gemini-3.5-flash">Gemini 3.5 Flash</a>
+<span class="model-compare__model-author">Google</span>
+</span>
+</th>
+<td class="model-compare__value" data-column="aa_intelligence_index" data-compare-rows-target="cell" data-value="32.6">
+<span class="model-compare__number">32,6</span>
+</td>
+<td class="model-compare__value" data-column="aa_coding_index" data-compare-rows-target="cell" data-value="70.1">
+<span class="model-compare__number">70,1</span>
+</td>
+<td class="model-compare__value" data-column="scicode" data-compare-rows-target="cell" data-value="0.539">
+<span class="model-compare__number">53,9 %</span>
+</td>
+<td class="model-compare__value" data-column="gpqa_diamond" data-compare-rows-target="cell" data-value="0.922">
+<span class="model-compare__number">92,2 %</span>
+</td>
+<td class="model-compare__value" data-column="hle" data-compare-rows-target="cell" data-value="0.427">
+<span class="model-compare__number">42,7 %</span>
+</td>
+<td class="model-compare__value" data-column="output_speed" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="ttft" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="price" data-compare-rows-target="cell" data-value="561.51459">
+<span class="model-compare__number">561 ₽</span>
+</td>
+<td class="model-compare__value">
+<button aria-label="Убрать Gemini 3.5 Flash из сравнения" class="model-compare__remove" data-action="click-&gt;compare-rows#remove" type="button">
+<i class="fi fi-close-small model-compare__remove-icon"></i>
+</button>
+</td>
+</tr>
+
+<tr class="model-compare__row model-compare__row_current" data-added="false" data-compare-rows-target="row" data-model="deepseek/deepseek-v4.1-flash-1017">
+<th class="model-compare__model" scope="row">
+<img alt="" class="model-compare__model-icon" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/fd1a3110bd545b0faa3774def8b2f16d.svg" />
+<span class="model-compare__model-text">
+<span class="model-compare__model-name">DeepSeek V4.1 Flash 1017</span>
+<span class="model-compare__model-author">эта модель</span>
+</span>
+</th>
+<td class="model-compare__value" data-column="aa_intelligence_index" data-compare-rows-target="cell" data-value="32.6">
+<span class="model-compare__number">32,6</span>
+</td>
+<td class="model-compare__value" data-column="aa_coding_index" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="scicode" data-compare-rows-target="cell" data-value="0.559">
+<span class="model-compare__number">55,9 %</span>
+</td>
+<td class="model-compare__value" data-column="gpqa_diamond" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="hle" data-compare-rows-target="cell" data-value="0.433">
+<span class="model-compare__number">43,3 %</span>
+</td>
+<td class="model-compare__value" data-column="output_speed" data-compare-rows-target="cell" data-value="156.909">
+<span class="model-compare__number">157 ток/с</span>
+</td>
+<td class="model-compare__value" data-column="ttft" data-compare-rows-target="cell" data-value="0.924">
+<span class="model-compare__number">0,9 с</span>
+</td>
+<td class="model-compare__value" data-column="price" data-compare-rows-target="cell" data-value="8.235547319999998">
+<span class="model-compare__number">8 ₽</span>
+</td>
+<td class="model-compare__value">
+</td>
+</tr>
+
+<tr class="model-compare__row" data-added="false" data-compare-rows-target="row" data-model="openai/gpt-5.3-codex">
+<th class="model-compare__model" scope="row">
+<img alt="" class="model-compare__model-icon" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/23781c6baa9d591b94fd82a63ea3eff9.svg" />
+<span class="model-compare__model-text">
+<a class="model-compare__model-name model-compare__model-name_link" href="/models/openai/gpt-5.3-codex">GPT-5.3-Codex</a>
+<span class="model-compare__model-author">OpenAI</span>
+</span>
+</th>
+<td class="model-compare__value" data-column="aa_intelligence_index" data-compare-rows-target="cell" data-value="32.5">
+<span class="model-compare__number">32,5</span>
+</td>
+<td class="model-compare__value" data-column="aa_coding_index" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="scicode" data-compare-rows-target="cell" data-value="0.532">
+<span class="model-compare__number">53,2 %</span>
+</td>
+<td class="model-compare__value" data-column="gpqa_diamond" data-compare-rows-target="cell" data-value="0.915">
+<span class="model-compare__number">91,5 %</span>
+</td>
+<td class="model-compare__value" data-column="hle" data-compare-rows-target="cell" data-value="0.425">
+<span class="model-compare__number">42,5 %</span>
+</td>
+<td class="model-compare__value" data-column="output_speed" data-compare-rows-target="cell" data-value="79.0">
+<span class="model-compare__number">79 ток/с</span>
+</td>
+<td class="model-compare__value" data-column="ttft" data-compare-rows-target="cell" data-value="44.567">
+<span class="model-compare__number">44,6 с</span>
+</td>
+<td class="model-compare__value" data-column="price" data-compare-rows-target="cell" data-value="842.271885">
+<span class="model-compare__number">842 ₽</span>
+</td>
+<td class="model-compare__value">
+<button aria-label="Убрать GPT-5.3-Codex из сравнения" class="model-compare__remove" data-action="click-&gt;compare-rows#remove" type="button">
+<i class="fi fi-close-small model-compare__remove-icon"></i>
+</button>
+</td>
+</tr>
+
+<tr class="model-compare__row" data-added="false" data-compare-rows-target="row" data-model="openai/gpt-5.6-terra">
+<th class="model-compare__model" scope="row">
+<img alt="" class="model-compare__model-icon" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/23781c6baa9d591b94fd82a63ea3eff9.svg" />
+<span class="model-compare__model-text">
+<a class="model-compare__model-name model-compare__model-name_link" href="/models/openai/gpt-5.6-terra">GPT-5.6 Terra</a>
+<span class="model-compare__model-author">OpenAI</span>
+</span>
+</th>
+<td class="model-compare__value" data-column="aa_intelligence_index" data-compare-rows-target="cell" data-value="32.3">
+<span class="model-compare__number">32,3</span>
+</td>
+<td class="model-compare__value" data-column="aa_coding_index" data-compare-rows-target="cell" data-value="76.7">
+<span class="model-compare__number">76,7</span>
+</td>
+<td class="model-compare__value" data-column="scicode" data-compare-rows-target="cell" data-value="0.55">
+<span class="model-compare__number">55,0 %</span>
+</td>
+<td class="model-compare__value" data-column="gpqa_diamond" data-compare-rows-target="cell" data-value="0.925">
+<span class="model-compare__number">92,5 %</span>
+</td>
+<td class="model-compare__value" data-column="hle" data-compare-rows-target="cell" data-value="0.429">
+<span class="model-compare__number">42,9 %</span>
+</td>
+<td class="model-compare__value" data-column="output_speed" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="ttft" data-compare-rows-target="cell">
+<span class="model-compare__number">—</span>
+</td>
+<td class="model-compare__value" data-column="price" data-compare-rows-target="cell" data-value="748.6861200000001">
+<span class="model-compare__number">748 ₽</span>
+</td>
+<td class="model-compare__value">
+<button aria-label="Убрать GPT-5.6 Terra из сравнения" class="model-compare__remove" data-action="click-&gt;compare-rows#remove" type="button">
+<i class="fi fi-close-small model-compare__remove-icon"></i>
+</button>
+</td>
+</tr>
+
+<tr class="model-compare__row" data-added="false" data-compare-rows-target="row" data-model="z-ai/glm-5.3">
+<th class="model-compare__model" scope="row">
+<img alt="" class="model-compare__model-icon" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/eb676e13eb616e63f7c531327ce11a2e.svg" />
+<span class="model-compare__model-text">
+<a class="model-compare__model-name model-compare__model-name_link" href="/models/z-ai/glm-5.3">GLM 5.3</a>
+<span class="model-compare__model-author">Z AI</span>
+</span>
+</th>
+<td class="model-compare__value" data-column="aa_intelligence_index" data-compare-rows-target="cell" data-value="31.7">
+<span class="model-compare__number">31,7</span>
+</td>
+<td class="model-compare__value" data-column="aa_coding_index" data-compare-rows-target="cell" data-value="74.8">
+<span class="model-compare__number">74,8</span>
+</td>
+<td class="model-compare__value" data-column="scicode" data-compare-rows-target="cell" data-value="0.59">
+<span class="model-compare__number">59,0 %</span>
+</td>
+<td class="model-compare__value" data-column="gpqa_diamond" data-compare-rows-target="cell" data-value="0.917">
+<span class="model-compare__number">91,7 %</span>
+</td>
+<td class="model-compare__value" data-column="hle" data-compare-rows-target="cell" data-value="0.423">
+<span class="model-compare__number">42,3 %</span>
+</td>
+<td class="model-compare__value" data-column="output_speed" data-compare-rows-target="cell" data-value="63.151">
+<span class="model-compare__number">63 ток/с</span>
+</td>
+<td class="model-compare__value" data-column="ttft" data-compare-rows-target="cell" data-value="1.477">
+<span class="model-compare__number">1,5 с</span>
+</td>
+<td class="model-compare__value" data-column="price" data-compare-rows-target="cell" data-value="78.606694842">
+<span class="model-compare__number">78 ₽</span>
+</td>
+<td class="model-compare__value">
+<button aria-label="Убрать GLM 5.3 из сравнения" class="model-compare__remove" data-action="click-&gt;compare-rows#remove" type="button">
+<i class="fi fi-close-small model-compare__remove-icon"></i>
+</button>
+</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
+<p class="model-compare__note">
+Зелёным — лучшее значение в столбце, цена — среднее входа и выхода за 1М токенов. Данные независимых замеров —
+<a target="_blank" rel="noopener" class="model-compare__link text-link" href="https://artificialanalysis.ai/">Artificial Analysis</a>
+(замерено 4 ноября 2026).
+</p>
+</div>
+<details class="model-compare__all">
+<summary class="model-compare__all-toggle">
+Все замеры модели
+<span class="model-compare__all-count">5</span>
+</summary>
+<dl class="model-compare__metrics">
+<div class="model-compare__metric" title="Сводный индекс интеллекта Artificial Analysis: агрегирует результаты независимых замеров по набору бенчмарков.">
+<dt class="model-compare__metric-name">Intelligence Index</dt>
+<dd class="model-compare__metric-value">32,6</dd>
+</div>
+<div class="model-compare__metric" title="Генерация научного кода: задачи из реальных исследовательских вычислений.">
+<dt class="model-compare__metric-name">SciCode</dt>
+<dd class="model-compare__metric-value">55,9 %</dd>
+</div>
+<div class="model-compare__metric" title="Экспертный бенчмарк из 2500 вопросов по сотне дисциплин, «последний экзамен человечества».">
+<dt class="model-compare__metric-name">Humanity&#39;s Last Exam</dt>
+<dd class="model-compare__metric-value">43,3 %</dd>
+</div>
+<div class="model-compare__metric" title="Медианная скорость генерации ответа (токенов в секунду) по замерам Artificial Analysis.">
+<dt class="model-compare__metric-name">Скорость генерации</dt>
+<dd class="model-compare__metric-value">157 ток/с</dd>
+</div>
+<div class="model-compare__metric" title="Медианная задержка до первого токена ответа (TTFT) по замерам Artificial Analysis.">
+<dt class="model-compare__metric-name">Время до первого токена</dt>
+<dd class="model-compare__metric-value">0,92 с</dd>
+</div>
+</dl>
+</details>
+
+</div>
+</section>
+
+<section class="model-section model-section_theme_white" id="providers">
+<div class="model-section__container model-section__container_compact">
+<div class="model-section__head">
+<h2 class="model-section__title">Провайдеры DeepSeek V4.1 Flash 1017</h2>
+<p class="model-section__lead">Модель развёрнута у
+<b>46</b>
+провайдеров:
+вход <b>4,24–271 ₽</b>, выход <b>11–543 ₽</b>
+за 1 млн токенов.
+<br>
+<b class="model-section__text-strong">Порядок выбора по умолчанию:</b>
+сначала приоритетный провайдер, при его сбое — самый дешёвый из остальных.
+</p>
+</div>
+<div class="model-providers" data-controller="reveal provider-modal" data-provider-modal-base-url-value="/models/deepseek/deepseek-v4.1-flash-1017/providers/">
+<a class="model-providers__guide" data-turbo="false" href="/docs/guides/overview/provider-selection">Как выбрать провайдера через API
+<i class="fi fi-arrow-right model-providers__guide-icon"></i>
+</a><div class="model-providers__card">
+<table class="model-providers__table">
+<thead>
+<tr class="model-providers__head">
+<th class="model-providers__head-cell" scope="col">Провайдер</th>
+<th class="model-providers__head-cell model-providers__head-cell_value" scope="col">Вход</th>
+<th class="model-providers__head-cell model-providers__head-cell_value" scope="col">Выход</th>
+<th class="model-providers__head-cell model-providers__head-cell_value" scope="col">Кэш: чтение</th>
+<th class="model-providers__head-cell model-providers__head-cell_value" scope="col">Контекст</th>
+</tr>
+</thead>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере Wafer" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4870" data-provider-label="Подробнее о провайдере Wafer" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4870" data-provider-label="Подробнее о провайдере Wafer" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Wafer</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">mxfp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+4,24 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+58 ₽
+</td>
+<td class="model-providers__value">
+1,18 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере Sail Research" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5238" data-provider-label="Подробнее о провайдере Sail Research" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5238" data-provider-label="Подробнее о провайдере Sail Research" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Sail Research</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+4,71 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+11 ₽
+</td>
+<td class="model-providers__value">
+0,82 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере Ambient" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5169" data-provider-label="Подробнее о провайдере Ambient" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5169" data-provider-label="Подробнее о провайдере Ambient" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<span aria-hidden="true" class="model-providers__flag model-providers__flag_empty"></span>
+<span class="model-providers__provider-name">Ambient</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+5,29 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+29 ₽
+</td>
+<td class="model-providers__value">
+0,29 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере OpenInference" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4821" data-provider-label="Подробнее о провайдере OpenInference" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4821" data-provider-label="Подробнее о провайдере OpenInference" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">OpenInference</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+5,65 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+70 ₽
+</td>
+<td class="model-providers__value">
+1,02 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере Particle AI" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4915" data-provider-label="Подробнее о провайдере Particle AI" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4915" data-provider-label="Подробнее о провайдере Particle AI" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Particle AI</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+5,88 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+105 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере Pearl Research" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5211" data-provider-label="Подробнее о провайдере Pearl Research" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5211" data-provider-label="Подробнее о провайдере Pearl Research" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Израиль. Серверы в 7 странах: США, Германия, Чехия, Испания, Швеция, Австралия, Израиль" title="Штаб-квартира: Израиль. Серверы в 7 странах: США, Германия, Чехия, Испания, Швеция, Австралия, Израиль" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/il-38b3d87a.svg" />
+<span class="model-providers__provider-name">Pearl Research</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+5,88 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group">
+<tr aria-label="Подробнее о провайдере Tenstorrent" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5255" data-provider-label="Подробнее о провайдере Tenstorrent" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5255" data-provider-label="Подробнее о провайдере Tenstorrent" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Tenstorrent</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+6 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value">
+0,28 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Morph" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4790" data-provider-label="Подробнее о провайдере Morph" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4790" data-provider-label="Подробнее о провайдере Morph" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Morph</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+6 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+61 ₽
+</td>
+<td class="model-providers__value">
+0,59 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Cloudflare" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4780" data-provider-label="Подробнее о провайдере Cloudflare" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4780" data-provider-label="Подробнее о провайдере Cloudflare" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Cloudflare</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+8 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Pareto Inference" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5267" data-provider-label="Подробнее о провайдере Pareto Inference" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5267" data-provider-label="Подробнее о провайдере Pareto Inference" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Pareto Inference</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+8 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value">
+0,18 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+<tr aria-label="Подробнее о провайдере Pareto Inference" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5267" data-provider-label="Подробнее о провайдере Pareto Inference" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5267" data-provider-label="Подробнее о провайдере Pareto Inference" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Пиковые часы:</span>
+Будни: 04:00–07:00, 09:00–13:00 МСК
+</th>
+<td class="model-providers__extra">17 ₽</td>
+<td class="model-providers__extra">70 ₽</td>
+<td class="model-providers__extra">0,35 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+<tr aria-label="Подробнее о провайдере Pareto Inference" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5267" data-provider-label="Подробнее о провайдере Pareto Inference" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5267" data-provider-label="Подробнее о провайдере Pareto Inference" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Внепиковые часы:</span>
+Будни: 03:00–04:00, 07:00–09:00, 13:00–03:00 МСК; Выходные: круглосуточно
+</th>
+<td class="model-providers__extra">8 ₽</td>
+<td class="model-providers__extra">35 ₽</td>
+<td class="model-providers__extra">0,18 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере InferenceNet" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4778" data-provider-label="Подробнее о провайдере InferenceNet" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4778" data-provider-label="Подробнее о провайдере InferenceNet" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">InferenceNet</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+9 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+78 ₽
+</td>
+<td class="model-providers__value">
+0,94 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Alibaba" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4798" data-provider-label="Подробнее о провайдере Alibaba" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4798" data-provider-label="Подробнее о провайдере Alibaba" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Сингапур. Серверы: Сингапур, Китай" title="Штаб-квартира: Сингапур. Серверы: Сингапур, Китай" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/sg-5b25f7c1.svg" />
+<span class="model-providers__provider-name">Alibaba</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+10 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+42 ₽
+</td>
+<td class="model-providers__value">
+0,21 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+<tr aria-label="Подробнее о провайдере Alibaba" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4798" data-provider-label="Подробнее о провайдере Alibaba" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4798" data-provider-label="Подробнее о провайдере Alibaba" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Пиковые часы:</span>
+03:00–17:00 МСК
+</th>
+<td class="model-providers__extra">21 ₽</td>
+<td class="model-providers__extra">84 ₽</td>
+<td class="model-providers__extra">0,42 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+<tr aria-label="Подробнее о провайдере Alibaba" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4798" data-provider-label="Подробнее о провайдере Alibaba" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4798" data-provider-label="Подробнее о провайдере Alibaba" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Внепиковые часы:</span>
+17:00–03:00 МСК
+</th>
+<td class="model-providers__extra">10 ₽</td>
+<td class="model-providers__extra">42 ₽</td>
+<td class="model-providers__extra">0,21 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере StreamLake" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4880" data-provider-label="Подробнее о провайдере StreamLake" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4880" data-provider-label="Подробнее о провайдере StreamLake" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Китай" title="Штаб-квартира: Китай" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/cn-0204cc34.svg" />
+<span class="model-providers__provider-name">StreamLake</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+10 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+42 ₽
+</td>
+<td class="model-providers__value">
+0,21 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере DeepInfra" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4779" data-provider-label="Подробнее о провайдере DeepInfra" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4779" data-provider-label="Подробнее о провайдере DeepInfra" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">DeepInfra</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+11 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+34 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Inceptron" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5209" data-provider-label="Подробнее о провайдере Inceptron" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5209" data-provider-label="Подробнее о провайдере Inceptron" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Швеция. Серверы: Финляндия" title="Штаб-квартира: Швеция. Серверы: Финляндия" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/se-82705ef8.svg" />
+<span class="model-providers__provider-name">Inceptron</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+11 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+70 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере ModelRun" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5175" data-provider-label="Подробнее о провайдере ModelRun" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5175" data-provider-label="Подробнее о провайдере ModelRun" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">ModelRun</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+11 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+58 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Cohere" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4910" data-provider-label="Подробнее о провайдере Cohere" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4910" data-provider-label="Подробнее о провайдере Cohere" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Cohere</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+13 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+47 ₽
+</td>
+<td class="model-providers__value">
+0,29 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Relace" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4785" data-provider-label="Подробнее о провайдере Relace" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4785" data-provider-label="Подробнее о провайдере Relace" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<span aria-hidden="true" class="model-providers__flag model-providers__flag_empty"></span>
+<span class="model-providers__provider-name">Relace</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+14 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+58 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере River" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5156" data-provider-label="Подробнее о провайдере River" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5156" data-provider-label="Подробнее о провайдере River" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: Финляндия, Исландия" title="Штаб-квартира: США. Серверы: Финляндия, Исландия" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">River</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+14 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+56 ₽
+</td>
+<td class="model-providers__value">
+0,28 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Baidu" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4833" data-provider-label="Подробнее о провайдере Baidu" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4833" data-provider-label="Подробнее о провайдере Baidu" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Китай" title="Штаб-квартира: Китай" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/cn-0204cc34.svg" />
+<span class="model-providers__provider-name">Baidu</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+17 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+71 ₽
+</td>
+<td class="model-providers__value">
+0,38 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере DeepSeek" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4777" data-provider-label="Подробнее о провайдере DeepSeek" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4777" data-provider-label="Подробнее о провайдере DeepSeek" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Китай" title="Штаб-квартира: Китай" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/cn-0204cc34.svg" />
+<span class="model-providers__provider-name">DeepSeek</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+17 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+70 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+<tr aria-label="Подробнее о провайдере DeepSeek" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4777" data-provider-label="Подробнее о провайдере DeepSeek" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4777" data-provider-label="Подробнее о провайдере DeepSeek" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Пиковые часы:</span>
+Будни: 04:00–07:00, 09:00–13:00 МСК
+</th>
+<td class="model-providers__extra">35 ₽</td>
+<td class="model-providers__extra">141 ₽</td>
+<td class="model-providers__extra">0,71 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+<tr aria-label="Подробнее о провайдере DeepSeek" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4777" data-provider-label="Подробнее о провайдере DeepSeek" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4777" data-provider-label="Подробнее о провайдере DeepSeek" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Внепиковые часы:</span>
+Будни: 03:00–04:00, 07:00–09:00, 13:00–03:00 МСК; Выходные: круглосуточно
+</th>
+<td class="model-providers__extra">17 ₽</td>
+<td class="model-providers__extra">70 ₽</td>
+<td class="model-providers__extra">0,35 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Makora" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4996" data-provider-label="Подробнее о провайдере Makora" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4996" data-provider-label="Подробнее о провайдере Makora" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<span aria-hidden="true" class="model-providers__flag model-providers__flag_empty"></span>
+<span class="model-providers__provider-name">Makora</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+17 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+94 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере SiliconFlow" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4808" data-provider-label="Подробнее о провайдере SiliconFlow" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4808" data-provider-label="Подробнее о провайдере SiliconFlow" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Сингапур. Серверы: США" title="Штаб-квартира: Сингапур. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/sg-5b25f7c1.svg" />
+<span class="model-providers__provider-name">SiliconFlow</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+17 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+70 ₽
+</td>
+<td class="model-providers__value">
+0,35 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Novita" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4809" data-provider-label="Подробнее о провайдере Novita" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4809" data-provider-label="Подробнее о провайдере Novita" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Novita</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+19 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+77 ₽
+</td>
+<td class="model-providers__value">
+0,39 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Nebius" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4846" data-provider-label="Подробнее о провайдере Nebius" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4846" data-provider-label="Подробнее о провайдере Nebius" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Нидерланды" title="Штаб-квартира: Нидерланды" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/nl-5b2dcc61.svg" />
+<span class="model-providers__provider-name">Nebius</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp4</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+21 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+84 ₽
+</td>
+<td class="model-providers__value">
+0,42 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Crusoe" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4793" data-provider-label="Подробнее о провайдере Crusoe" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4793" data-provider-label="Подробнее о провайдере Crusoe" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Crusoe</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+22 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+91 ₽
+</td>
+<td class="model-providers__value">
+0,54 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере PrimeIntellect" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4788" data-provider-label="Подробнее о провайдере PrimeIntellect" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4788" data-provider-label="Подробнее о провайдере PrimeIntellect" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<span aria-hidden="true" class="model-providers__flag model-providers__flag_empty"></span>
+<span class="model-providers__provider-name">PrimeIntellect</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+22 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+82 ₽
+</td>
+<td class="model-providers__value">
+0,82 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере DigitalOcean" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4840" data-provider-label="Подробнее о провайдере DigitalOcean" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4840" data-provider-label="Подробнее о провайдере DigitalOcean" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">DigitalOcean</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+22 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+91 ₽
+</td>
+<td class="model-providers__value">
+0,46 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Ionstream" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4823" data-provider-label="Подробнее о провайдере Ionstream" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4823" data-provider-label="Подробнее о провайдере Ionstream" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Ionstream</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+24 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+72 ₽
+</td>
+<td class="model-providers__value">
+1,24 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Featherless" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5288" data-provider-label="Подробнее о провайдере Featherless" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5288" data-provider-label="Подробнее о провайдере Featherless" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Featherless</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+26 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+105 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">262K</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере PrimaLabs" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5032" data-provider-label="Подробнее о провайдере PrimaLabs" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5032" data-provider-label="Подробнее о провайдере PrimaLabs" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">PrimaLabs</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+28 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+112 ₽
+</td>
+<td class="model-providers__value">
+0,56 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Modal" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4845" data-provider-label="Подробнее о провайдере Modal" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4845" data-provider-label="Подробнее о провайдере Modal" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Modal</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+29 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+117 ₽
+</td>
+<td class="model-providers__value">
+0,59 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Krea" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5314" data-provider-label="Подробнее о провайдере Krea" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5314" data-provider-label="Подробнее о провайдере Krea" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Krea</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+34 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+136 ₽
+</td>
+<td class="model-providers__value">
+0,80 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере BaseTen" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4783" data-provider-label="Подробнее о провайдере BaseTen" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4783" data-provider-label="Подробнее о провайдере BaseTen" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">BaseTen</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,82 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере BytePlus" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4795" data-provider-label="Подробнее о провайдере BytePlus" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4795" data-provider-label="Подробнее о провайдере BytePlus" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Сингапур" title="Штаб-квартира: Сингапур" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/sg-5b25f7c1.svg" />
+<span class="model-providers__provider-name">BytePlus</span>
+<span class="model-providers__preferred" title="Выбирается по умолчанию, если провайдер не указан в запросе">Приоритетный</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+<tr aria-label="Подробнее о провайдере BytePlus" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4795" data-provider-label="Подробнее о провайдере BytePlus" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4795" data-provider-label="Подробнее о провайдере BytePlus" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Пиковые часы:</span>
+Будни: 04:00–07:00, 09:00–13:00 МСК
+</th>
+<td class="model-providers__extra">35 ₽</td>
+<td class="model-providers__extra">141 ₽</td>
+<td class="model-providers__extra">0,71 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+<tr aria-label="Подробнее о провайдере BytePlus" class="model-providers__tier-row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4795" data-provider-label="Подробнее о провайдере BytePlus" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__schedule" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4795" data-provider-label="Подробнее о провайдере BytePlus" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__schedule-label">Внепиковые часы:</span>
+Будни: 03:00–04:00, 07:00–09:00, 13:00–03:00 МСК; Выходные: круглосуточно
+</th>
+<td class="model-providers__extra">17 ₽</td>
+<td class="model-providers__extra">70 ₽</td>
+<td class="model-providers__extra">0,35 ₽</td>
+<td class="model-providers__extra"></td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере CoreWeave" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5001" data-provider-label="Подробнее о провайдере CoreWeave" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5001" data-provider-label="Подробнее о провайдере CoreWeave" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">CoreWeave</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Fireworks" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4787" data-provider-label="Подробнее о провайдере Fireworks" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4787" data-provider-label="Подробнее о провайдере Fireworks" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Fireworks</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Google Vertex" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5259" data-provider-label="Подробнее о провайдере Google Vertex" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5259" data-provider-label="Подробнее о провайдере Google Vertex" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Google Vertex</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Mistral" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5230" data-provider-label="Подробнее о провайдере Mistral" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5230" data-provider-label="Подробнее о провайдере Mistral" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: Франция" title="Штаб-квартира: Франция" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/fr-381f8372.svg" />
+<span class="model-providers__provider-name">Mistral</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,82 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Near AI" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4937" data-provider-label="Подробнее о провайдере Near AI" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4937" data-provider-label="Подробнее о провайдере Near AI" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<span aria-hidden="true" class="model-providers__flag model-providers__flag_empty"></span>
+<span class="model-providers__provider-name">Near AI</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Parasail" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4782" data-provider-label="Подробнее о провайдере Parasail" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4782" data-provider-label="Подробнее о провайдере Parasail" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Parasail</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Reka" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5228" data-provider-label="Подробнее о провайдере Reka" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5228" data-provider-label="Подробнее о провайдере Reka" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<span aria-hidden="true" class="model-providers__flag model-providers__flag_empty"></span>
+<span class="model-providers__provider-name">Reka</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Together" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4796" data-provider-label="Подробнее о провайдере Together" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4796" data-provider-label="Подробнее о провайдере Together" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США" title="Штаб-квартира: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Together</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,71 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Venice" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4918" data-provider-label="Подробнее о провайдере Venice" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="4918" data-provider-label="Подробнее о провайдере Venice" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Штаб-квартира: США. Серверы: США" title="Штаб-квартира: США. Серверы: США" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/us-101d5291.svg" />
+<span class="model-providers__provider-name">Venice</span>
+<span class="model-providers__quant" title="Точность весов модели у провайдера">fp8</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+35 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+141 ₽
+</td>
+<td class="model-providers__value">
+0,88 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере RouterAI" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5203" data-provider-label="Подробнее о провайдере RouterAI" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5203" data-provider-label="Подробнее о провайдере RouterAI" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Серверы: Россия" title="Серверы: Россия" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/rus-0cfaa3e3.svg" />
+<span class="model-providers__provider-name">RouterAI</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+259 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+518 ₽
+</td>
+<td class="model-providers__value">
+62 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+<tbody class="model-providers__group" data-reveal-target="item" hidden>
+<tr aria-label="Подробнее о провайдере Selectel" class="model-providers__row" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5054" data-provider-label="Подробнее о провайдере Selectel" data-provider-modal-target="row" role="button" tabindex="0">
+<th class="model-providers__name" data-action="click-&gt;provider-modal#open keydown-&gt;provider-modal#keyOpen" data-endpoint-id="5054" data-provider-label="Подробнее о провайдере Selectel" data-provider-modal-target="cell" scope="row" tabindex="-1">
+<span class="model-providers__provider">
+<img alt="Серверы: Россия" title="Серверы: Россия" class="model-providers__flag" src="https://assets.routerai.ru/assets/flags/rus-0cfaa3e3.svg" />
+<span class="model-providers__provider-name">Selectel</span>
+</span>
+</th>
+<td class="model-providers__value model-providers__value_strong">
+271 ₽
+</td>
+<td class="model-providers__value model-providers__value_strong">
+543 ₽
+</td>
+<td class="model-providers__value">
+65 ₽
+</td>
+<td class="model-providers__value">1M</td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="model-providers__more custom-btn custom-btn_white btn-with-icon btn-with-icon_expand" data-action="click-&gt;reveal#show" data-reveal-target="button" type="button">
+Показать ещё 39 провайдеров
+<i class="fi fi-chevron-down model-providers__more-icon"></i>
+</button>
+<div aria-label="Провайдер" class="modal uk-flex-top uk-modal modal_provider" data-provider-modal-target="dialog" uk-modal="">
+<div class="modal__dialog modal__dialog_provider uk-modal-dialog uk-modal-body uk-margin-auto-vertical uk-animation-slide-top-small">
+<div autofocus class="provider-modal__frame" data-provider-modal-target="frame" tabindex="-1"></div>
+<button aria-label="Закрыть" class="modal__close uk-modal-close-default" type="button" uk-close="">
+<i class="fi fi-close-small"></i>
+</button>
+</div>
+</div>
+<p class="model-providers__note">
+Цены считаются по провайдеру, который фактически обработал запрос. Порядок в таблице — по возрастанию цены.
+Прочерк — провайдер не поддерживает операцию.
+«Приоритетный» — провайдер, который выбирается всегда, если провайдер не указан в запросе явно.
+Флаг — страна серверов или штаб-квартиры провайдера (на мобильном нажмите на первый столбец, на большом экране — на строку).
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="model-section model-section_theme_tint" id="api">
+<div class="model-section__container">
+<div class="model-section__head">
+<h2 class="model-section__title">API DeepSeek V4.1 Flash 1017:
+<br>
+подключение и примеры кода
+</h2>
+<p class="model-section__lead">API RouterAI совместим с OpenAI SDK: в существующем коде достаточно заменить
+<code class="model-code__token">base_url</code>
+и ключ, идентификатор модели передаётся в поле
+<code class="model-code__token">model</code>.
+Один ключ открывает доступ ко всем моделям каталога, лимиты и расход — в личном кабинете.
+</p>
+</div>
+<div class="model-code" data-controller="panel-tabs tabs-overflow" data-tabs-overflow-collapsed-class-value="model-code_collapsed">
+<select aria-label="Пример кода" class="model-code__select" data-action="change-&gt;tabs-overflow#choose" data-tabs-overflow-target="select">
+<option>OpenAI Python SDK</option>
+<option>Python</option>
+<option>cURL</option>
+</select>
+<div class="model-code__tabs" data-tabs-overflow-target="list" role="tablist">
+<button aria-selected="true" class="model-code__tab" data-action="click-&gt;panel-tabs#switch" data-panel-tabs-target="tab" data-tabs-overflow-target="tab" role="tab" type="button">OpenAI Python SDK</button>
+<button aria-selected="false" class="model-code__tab" data-action="click-&gt;panel-tabs#switch" data-panel-tabs-target="tab" data-tabs-overflow-target="tab" role="tab" type="button">Python</button>
+<button aria-selected="false" class="model-code__tab" data-action="click-&gt;panel-tabs#switch" data-panel-tabs-target="tab" data-tabs-overflow-target="tab" role="tab" type="button">cURL</button>
+</div>
+<div class="model-code__request">
+<span class="model-code__method">POST</span>
+<span class="model-code__url">https://routerai.ru/api/v1/chat/completions</span>
+</div>
+<div aria-label="OpenAI Python SDK" class="model-code__panel" data-controller="code-highlight copy" data-panel-tabs-target="panel" role="tabpanel">
+<button class="model-code__copy" data-action="click-&gt;copy#copyText" type="button">
+<i class="fi fi-copy model-code__copy-icon"></i>
+<span class="model-code__copy-label">Копировать</span>
+</button>
+<pre class="model-code__pre"><code class="model-code__code" data-code-highlight-target="code" data-copy-target="input" data-language="python">from openai import OpenAI
+
+client = OpenAI(
+    api_key=&quot;YOUR_API_KEY&quot;,
+    base_url=&quot;https://routerai.ru/api/v1&quot;
+)
+
+response = client.chat.completions.create(
+    model=&quot;deepseek/deepseek-v4.1-flash-1017&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello, how are you?&quot;}
+    ]
+)
+
+print(response.choices[0].message.content)
+</code></pre>
+</div>
+<div aria-label="Python" class="model-code__panel" data-controller="code-highlight copy" data-panel-tabs-target="panel" hidden role="tabpanel">
+<button class="model-code__copy" data-action="click-&gt;copy#copyText" type="button">
+<i class="fi fi-copy model-code__copy-icon"></i>
+<span class="model-code__copy-label">Копировать</span>
+</button>
+<pre class="model-code__pre"><code class="model-code__code" data-code-highlight-target="code" data-copy-target="input" data-language="python">import requests
+import json
+
+url = &quot;https://routerai.ru/api/v1/chat/completions&quot;
+headers = {
+    &quot;Authorization&quot;: &quot;Bearer YOUR_API_KEY&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+}
+
+data = {
+    &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello, how are you?&quot;}
+    ]
+}
+
+response = requests.post(url, headers=headers, json=data)
+result = response.json()
+print(json.dumps(result, indent=2))
+</code></pre>
+</div>
+<div aria-label="cURL" class="model-code__panel" data-controller="code-highlight copy" data-panel-tabs-target="panel" hidden role="tabpanel">
+<button class="model-code__copy" data-action="click-&gt;copy#copyText" type="button">
+<i class="fi fi-copy model-code__copy-icon"></i>
+<span class="model-code__copy-label">Копировать</span>
+</button>
+<pre class="model-code__pre"><code class="model-code__code" data-code-highlight-target="code" data-copy-target="input" data-language="bash">curl -X POST &quot;https://routerai.ru/api/v1/chat/completions&quot; \
+  -H &quot;Authorization: Bearer YOUR_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;model&quot;: &quot;deepseek/deepseek-v4.1-flash-1017&quot;,
+    &quot;messages&quot;: [
+      {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello, how are you?&quot;}
+    ]
+  }&#39;
+</code></pre>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="model-section model-section_theme_soft" id="endpoints">
+<div class="model-section__container">
+<div class="model-section__head">
+<h2 class="model-section__title">Эндпоинты API для DeepSeek V4.1 Flash 1017</h2>
+<p class="model-section__lead">Схемы запроса и ответа повторяют OpenAI — существующие клиенты и SDK работают без изменений.</p>
+</div>
+<div class="model-endpoints" data-controller="panel-tabs tabs-overflow" data-tabs-overflow-collapsed-class-value="model-endpoints_collapsed">
+<select aria-label="Эндпоинт" class="model-endpoints__select" data-action="change-&gt;tabs-overflow#choose" data-tabs-overflow-target="select">
+<option>/chat/completions</option>
+<option>/responses</option>
+<option>/messages</option>
+</select>
+<div class="model-endpoints__tabs" data-tabs-overflow-target="list" role="tablist">
+<button aria-selected="true" class="model-endpoints__tab" data-action="click-&gt;panel-tabs#switch" data-panel-tabs-target="tab" data-tabs-overflow-target="tab" role="tab" type="button">/chat/completions</button>
+<button aria-selected="false" class="model-endpoints__tab" data-action="click-&gt;panel-tabs#switch" data-panel-tabs-target="tab" data-tabs-overflow-target="tab" role="tab" type="button">/responses</button>
+<button aria-selected="false" class="model-endpoints__tab" data-action="click-&gt;panel-tabs#switch" data-panel-tabs-target="tab" data-tabs-overflow-target="tab" role="tab" type="button">/messages</button>
+</div>
+<div class="model-endpoints__panel" data-controller="reveal" data-panel-tabs-target="panel" role="tabpanel">
+<div class="model-endpoints__card">
+<div class="model-endpoints__intro">
+<h3 class="model-endpoints__name">Chat Completions</h3>
+<p class="model-endpoints__desc">Основной эндпоинт: принимает историю сообщений и возвращает ответ модели. Поддерживает потоковый (SSE) и обычный режимы.</p>
+</div>
+<div class="model-endpoints__request">
+<div class="model-endpoints__request-wrapper">
+<span class="model-endpoints__method">POST</span>
+<span class="model-endpoints__url">https://routerai.ru/api/v1/chat/completions</span>
+</div>
+<a class="model-endpoints__docs" target="_blank" rel="noopener" data-turbo="false" href="/docs/reference#tag/chat-completions/POST/v1/chat/completions">Документация
+<i class="fi fi-new-tab model-endpoints__docs-icon"></i>
+</a></div>
+<dl class="model-endpoints__headers">
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Authorization</dt>
+<dd class="model-endpoints__header-value">Bearer YOUR_API_KEY</dd>
+</div>
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Content-Type</dt>
+<dd class="model-endpoints__header-value">application/json</dd>
+</div>
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Model</dt>
+<dd class="model-endpoints__header-value">deepseek/deepseek-v4.1-flash-1017</dd>
+</div>
+</dl>
+<h4 class="model-endpoints__params-title">Поддерживаемые параметры запроса</h4>
+<div class="model-endpoints__params">
+<table class="model-endpoints__table">
+<thead>
+<tr class="model-endpoints__head">
+<th class="model-endpoints__head-cell" scope="col">Параметр</th>
+<th class="model-endpoints__head-cell" scope="col">Тип</th>
+<th class="model-endpoints__head-cell" scope="col">По умолчанию</th>
+<th class="model-endpoints__head-cell" scope="col">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">max_tokens</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Верхний предел количества токенов, которые модель может сгенерировать в ответе.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">temperature</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">1</td>
+<td class="model-endpoints__param-desc">Влияет на разнообразие ответов модели: чем выше, тем более случайным будет вывод.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">top_p</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">1</td>
+<td class="model-endpoints__param-desc">Ограничивает выбор модели долей наиболее вероятных токенов: учитываются только токены, чьи вероятности в сумме дают P.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">seed</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Если задан, инференс выполняется детерминированно — повторные запросы с тем же seed и параметрами должны давать одинаковый результат.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">logprobs</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Возвращать ли логарифмы вероятностей выходных токенов.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">top_logprobs</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Число от 0 до 20: сколько наиболее вероятных токенов возвращать на каждой позиции, каждый с логарифмом вероятности.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">response_format</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Заставляет модель выдавать ответ в определённом формате.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">stop</th>
+<td class="model-endpoints__type">array</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Немедленно останавливает генерацию, если модель встречает любой из токенов, указанных в массиве stop.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">frequency_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">0</td>
+<td class="model-endpoints__param-desc">Управляет повторением токенов в зависимости от того, как часто они встречаются во входных данных.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">presence_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">0</td>
+<td class="model-endpoints__param-desc">Регулирует, насколько часто модель повторяет токены, уже встречавшиеся во входных данных.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">repetition_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Снижает вероятность повторения токенов из входных данных, пропорционально тому, как часто они встречаются.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">top_k</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Ограничивает выбор модели K наиболее вероятными токенами на каждом шаге.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">min_p</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Минимальная вероятность токена относительно вероятности самого вероятного токена, чтобы он был рассмотрен.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">logit_bias</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Изменяет вероятность появления указанных токенов в ответе.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">structured_outputs</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Поддержка ответа по строгой JSON-схеме.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">tool_choice</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Управляет тем, какую функцию (инструмент) вызовет модель, если они переданы.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">tools</th>
+<td class="model-endpoints__type">array</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Список инструментов (функций), которые модель может вызвать.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">reasoning</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Настройки рассуждений модели (бюджет токенов, уровень усилий).</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">include_reasoning</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Возвращать ли в ответе цепочку рассуждений модели.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<button class="model-endpoints__more" data-action="click-&gt;reveal#show" data-reveal-target="button" type="button">
+Показать все 19 параметров
+<i class="fi fi-chevron-down model-endpoints__more-icon"></i>
+</button>
+</div>
+<div class="model-endpoints__panel" data-controller="reveal" data-panel-tabs-target="panel" hidden role="tabpanel">
+<div class="model-endpoints__card">
+<div class="model-endpoints__intro">
+<h3 class="model-endpoints__name">Responses API</h3>
+<p class="model-endpoints__desc">Создаёт ответ в формате OpenAI Responses API — для агентных сценариев и работы с инструментами. Поддерживает потоковый и обычный режимы.</p>
+</div>
+<div class="model-endpoints__request">
+<div class="model-endpoints__request-wrapper">
+<span class="model-endpoints__method">POST</span>
+<span class="model-endpoints__url">https://routerai.ru/api/v1/responses</span>
+</div>
+<a class="model-endpoints__docs" target="_blank" rel="noopener" data-turbo="false" href="/docs/reference#tag/responses/POST/v1/responses">Документация
+<i class="fi fi-new-tab model-endpoints__docs-icon"></i>
+</a></div>
+<dl class="model-endpoints__headers">
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Authorization</dt>
+<dd class="model-endpoints__header-value">Bearer YOUR_API_KEY</dd>
+</div>
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Content-Type</dt>
+<dd class="model-endpoints__header-value">application/json</dd>
+</div>
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Model</dt>
+<dd class="model-endpoints__header-value">deepseek/deepseek-v4.1-flash-1017</dd>
+</div>
+</dl>
+<h4 class="model-endpoints__params-title">Поддерживаемые параметры запроса</h4>
+<div class="model-endpoints__params">
+<table class="model-endpoints__table">
+<thead>
+<tr class="model-endpoints__head">
+<th class="model-endpoints__head-cell" scope="col">Параметр</th>
+<th class="model-endpoints__head-cell" scope="col">Тип</th>
+<th class="model-endpoints__head-cell" scope="col">По умолчанию</th>
+<th class="model-endpoints__head-cell" scope="col">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">max_tokens</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Верхний предел количества токенов, которые модель может сгенерировать в ответе.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">temperature</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">1</td>
+<td class="model-endpoints__param-desc">Влияет на разнообразие ответов модели: чем выше, тем более случайным будет вывод.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">top_p</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">1</td>
+<td class="model-endpoints__param-desc">Ограничивает выбор модели долей наиболее вероятных токенов: учитываются только токены, чьи вероятности в сумме дают P.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">seed</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Если задан, инференс выполняется детерминированно — повторные запросы с тем же seed и параметрами должны давать одинаковый результат.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">logprobs</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Возвращать ли логарифмы вероятностей выходных токенов.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">top_logprobs</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Число от 0 до 20: сколько наиболее вероятных токенов возвращать на каждой позиции, каждый с логарифмом вероятности.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">response_format</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Заставляет модель выдавать ответ в определённом формате.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">stop</th>
+<td class="model-endpoints__type">array</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Немедленно останавливает генерацию, если модель встречает любой из токенов, указанных в массиве stop.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">frequency_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">0</td>
+<td class="model-endpoints__param-desc">Управляет повторением токенов в зависимости от того, как часто они встречаются во входных данных.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">presence_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">0</td>
+<td class="model-endpoints__param-desc">Регулирует, насколько часто модель повторяет токены, уже встречавшиеся во входных данных.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">repetition_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Снижает вероятность повторения токенов из входных данных, пропорционально тому, как часто они встречаются.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">top_k</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Ограничивает выбор модели K наиболее вероятными токенами на каждом шаге.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">min_p</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Минимальная вероятность токена относительно вероятности самого вероятного токена, чтобы он был рассмотрен.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">logit_bias</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Изменяет вероятность появления указанных токенов в ответе.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">structured_outputs</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Поддержка ответа по строгой JSON-схеме.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">tool_choice</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Управляет тем, какую функцию (инструмент) вызовет модель, если они переданы.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">tools</th>
+<td class="model-endpoints__type">array</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Список инструментов (функций), которые модель может вызвать.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">reasoning</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Настройки рассуждений модели (бюджет токенов, уровень усилий).</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">include_reasoning</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Возвращать ли в ответе цепочку рассуждений модели.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<button class="model-endpoints__more" data-action="click-&gt;reveal#show" data-reveal-target="button" type="button">
+Показать все 19 параметров
+<i class="fi fi-chevron-down model-endpoints__more-icon"></i>
+</button>
+</div>
+<div class="model-endpoints__panel" data-controller="reveal" data-panel-tabs-target="panel" hidden role="tabpanel">
+<div class="model-endpoints__card">
+<div class="model-endpoints__intro">
+<h3 class="model-endpoints__name">Messages API</h3>
+<p class="model-endpoints__desc">Создаёт сообщение в формате Anthropic Messages API. Поддерживает текст, изображения, инструменты и размышления (thinking).</p>
+</div>
+<div class="model-endpoints__request">
+<div class="model-endpoints__request-wrapper">
+<span class="model-endpoints__method">POST</span>
+<span class="model-endpoints__url">https://routerai.ru/api/v1/messages</span>
+</div>
+<a class="model-endpoints__docs" target="_blank" rel="noopener" data-turbo="false" href="/docs/reference#tag/messages/POST/v1/messages">Документация
+<i class="fi fi-new-tab model-endpoints__docs-icon"></i>
+</a></div>
+<dl class="model-endpoints__headers">
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Authorization</dt>
+<dd class="model-endpoints__header-value">Bearer YOUR_API_KEY</dd>
+</div>
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Content-Type</dt>
+<dd class="model-endpoints__header-value">application/json</dd>
+</div>
+<div class="model-endpoints__header">
+<dt class="model-endpoints__header-key">Model</dt>
+<dd class="model-endpoints__header-value">deepseek/deepseek-v4.1-flash-1017</dd>
+</div>
+</dl>
+<h4 class="model-endpoints__params-title">Поддерживаемые параметры запроса</h4>
+<div class="model-endpoints__params">
+<table class="model-endpoints__table">
+<thead>
+<tr class="model-endpoints__head">
+<th class="model-endpoints__head-cell" scope="col">Параметр</th>
+<th class="model-endpoints__head-cell" scope="col">Тип</th>
+<th class="model-endpoints__head-cell" scope="col">По умолчанию</th>
+<th class="model-endpoints__head-cell" scope="col">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">max_tokens</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Верхний предел количества токенов, которые модель может сгенерировать в ответе.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">temperature</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">1</td>
+<td class="model-endpoints__param-desc">Влияет на разнообразие ответов модели: чем выше, тем более случайным будет вывод.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">top_p</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">1</td>
+<td class="model-endpoints__param-desc">Ограничивает выбор модели долей наиболее вероятных токенов: учитываются только токены, чьи вероятности в сумме дают P.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">seed</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Если задан, инференс выполняется детерминированно — повторные запросы с тем же seed и параметрами должны давать одинаковый результат.</td>
+</tr>
+<tr class="model-endpoints__row">
+<th class="model-endpoints__param" scope="row">logprobs</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Возвращать ли логарифмы вероятностей выходных токенов.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">top_logprobs</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Число от 0 до 20: сколько наиболее вероятных токенов возвращать на каждой позиции, каждый с логарифмом вероятности.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">response_format</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Заставляет модель выдавать ответ в определённом формате.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">stop</th>
+<td class="model-endpoints__type">array</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Немедленно останавливает генерацию, если модель встречает любой из токенов, указанных в массиве stop.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">frequency_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">0</td>
+<td class="model-endpoints__param-desc">Управляет повторением токенов в зависимости от того, как часто они встречаются во входных данных.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">presence_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">0</td>
+<td class="model-endpoints__param-desc">Регулирует, насколько часто модель повторяет токены, уже встречавшиеся во входных данных.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">repetition_penalty</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Снижает вероятность повторения токенов из входных данных, пропорционально тому, как часто они встречаются.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">top_k</th>
+<td class="model-endpoints__type">integer</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Ограничивает выбор модели K наиболее вероятными токенами на каждом шаге.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">min_p</th>
+<td class="model-endpoints__type">float</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Минимальная вероятность токена относительно вероятности самого вероятного токена, чтобы он был рассмотрен.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">logit_bias</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Изменяет вероятность появления указанных токенов в ответе.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">structured_outputs</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Поддержка ответа по строгой JSON-схеме.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">tool_choice</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Управляет тем, какую функцию (инструмент) вызовет модель, если они переданы.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">tools</th>
+<td class="model-endpoints__type">array</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Список инструментов (функций), которые модель может вызвать.</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">reasoning</th>
+<td class="model-endpoints__type">map</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Настройки рассуждений модели (бюджет токенов, уровень усилий).</td>
+</tr>
+<tr class="model-endpoints__row" data-reveal-target="item" hidden>
+<th class="model-endpoints__param" scope="row">include_reasoning</th>
+<td class="model-endpoints__type">boolean</td>
+<td class="model-endpoints__default">—</td>
+<td class="model-endpoints__param-desc">Возвращать ли в ответе цепочку рассуждений модели.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<button class="model-endpoints__more" data-action="click-&gt;reveal#show" data-reveal-target="button" type="button">
+Показать все 19 параметров
+<i class="fi fi-chevron-down model-endpoints__more-icon"></i>
+</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="lending-faq lending-faq_no-bg lending-faq_model" id="faq">
+<div class="lending-faq__container">
+<h2 class="lending-faq__title l-h2">Частые вопросы о DeepSeek V4.1 Flash 1017</h2>
+<ul class="lending-faq__list" uk-accordion="">
+<li class="lending-faq__list-item">
+<a class="lending-faq__item uk-accordion-title" href="#">
+<span>Работает ли DeepSeek V4.1 Flash 1017 из России без VPN?</span>
+<div class="lending-faq__item-arrow"></div>
+</a>
+<p class="lending-faq__item-content uk-accordion-content">
+<span>
+Да. Прямой доступ через веб-чат и API RouterAI — без VPN, прокси и зарубежных карт, оплата в рублях.
+</span>
+</p>
+</li>
+<li class="lending-faq__list-item">
+<a class="lending-faq__item uk-accordion-title" href="#">
+<span>Сколько стоит DeepSeek V4.1 Flash 1017?</span>
+<div class="lending-faq__item-arrow"></div>
+</a>
+<p class="lending-faq__item-content uk-accordion-content">
+<span>
+Вход — 4,71 ₽ за 1 млн токенов, выход — 11 ₽ за 1 млн токенов. Списывается только фактическое использование, без подписки.
+</span>
+</p>
+</li>
+<li class="lending-faq__list-item">
+<a class="lending-faq__item uk-accordion-title" href="#">
+<span>Какой контекст у DeepSeek V4.1 Flash 1017?</span>
+<div class="lending-faq__item-arrow"></div>
+</a>
+<p class="lending-faq__item-content uk-accordion-content">
+<span>
+Контекстное окно — 1M токенов на запрос, длина ответа — до 393K токенов.
+</span>
+</p>
+</li>
+<li class="lending-faq__list-item">
+<a class="lending-faq__item uk-accordion-title" href="#">
+<span>Поддерживает ли DeepSeek V4.1 Flash 1017 вызов инструментов?</span>
+<div class="lending-faq__item-arrow"></div>
+</a>
+<p class="lending-faq__item-content uk-accordion-content">
+<span>
+Да: модель вызывает функции (параметр tools) и умеет отвечать по строгой JSON-схеме — через API в формате OpenAI.
+</span>
+</p>
+</li>
+<li class="lending-faq__list-item">
+<a class="lending-faq__item uk-accordion-title" href="#">
+<span>Что с данными в запросах к DeepSeek V4.1 Flash 1017?</span>
+<div class="lending-faq__item-arrow"></div>
+</a>
+<p class="lending-faq__item-content uk-accordion-content">
+<span>
+Содержимое запросов RouterAI передаёт только провайдеру модели для обработки и не использует для обучения моделей. Email, телефон и платёжные данные провайдерам не передаются, учётные данные хранятся на серверах в России.
+<a class="lending-faq__link" href="/terms/privacy">Политика конфиденциальности</a>
+</span>
+</p>
+</li>
+<li class="lending-faq__list-item">
+<a class="lending-faq__item uk-accordion-title" href="#">
+<span>Чем RouterAI отличается от сервиса DeepSeek?</span>
+<div class="lending-faq__item-arrow"></div>
+</a>
+<p class="lending-faq__item-content uk-accordion-content">
+<span>
+Один ключ и единый баланс в рублях для всех моделей каталога, API в формате OpenAI, а при сбое провайдера запрос автоматически уходит к одному из 46 остальных.
+</span>
+</p>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="model-section model-section_theme_shapes" id="related">
+<div class="model-section__container">
+<div class="model-section__head">
+<h2 class="model-section__title">Другие модели DeepSeek</h2>
+<p class="model-section__lead">Вся линейка — в каталоге моделей.</p>
+</div>
+<div class="model-related">
+<ul class="model-related__list">
+<li class="model-related__item">
+<a class="model-related__card model-related__card_tone_plain" href="/models/deepseek/deepseek-v4.1-flash"><span class="model-related__name">DeepSeek V4.1 Flash</span>
+<span class="model-related__blurb">DeepSeek V4.1 Flash — это разреженная модель смеси экспертов от DeepSeek, представляющая экономичный уровен...</span>
+<span class="model-related__prices">
+<span class="model-related__price">
+<span class="model-related__price-label">Вход</span>
+<b class="model-related__price-value">5,96 ₽</b>
+</span>
+<span class="model-related__price">
+<span class="model-related__price-label">Выход</span>
+<b class="model-related__price-value">23 ₽</b>
+</span>
+</span>
+</a></li>
+<li class="model-related__item">
+<a class="model-related__card model-related__card_tone_accent" href="/models/deepseek/deepseek-v4-flash-vision-exp"><span class="model-related__name">DeepSeek V4 Flash Vision Exp</span>
+<span class="model-related__blurb">DeepSeek V4 Flash Vision Exp — это экспериментальная версия DeepSeek с поддержкой визуального восприятия, д...</span>
+<span class="model-related__prices">
+<span class="model-related__price">
+<span class="model-related__price-label">Вход</span>
+<b class="model-related__price-value">23 ₽</b>
+</span>
+<span class="model-related__price">
+<span class="model-related__price-label">Выход</span>
+<b class="model-related__price-value">69 ₽</b>
+</span>
+</span>
+</a></li>
+<li class="model-related__item">
+<a class="model-related__card model-related__card_tone_soft" href="/models/deepseek/deepseek-v4-pro-0813"><span class="model-related__name">DeepSeek V4 Pro 0813</span>
+<span class="model-related__blurb">DeepSeek V4 Pro 0813 — это крупномасштабная модель смеси экспертов от DeepSeek.</span>
+<span class="model-related__prices">
+<span class="model-related__price">
+<span class="model-related__price-label">Вход</span>
+<b class="model-related__price-value">86 ₽</b>
+</span>
+<span class="model-related__price">
+<span class="model-related__price-label">Выход</span>
+<b class="model-related__price-value">260 ₽</b>
+</span>
+</span>
+</a></li>
+</ul>
+<a class="model-related__all" rel="nofollow" href="/models?authors%5B%5D=64">Все модели DeepSeek
+<i class="fi fi-arrow-right model-related__all-icon"></i>
+</a></div>
+
+</div>
+</section>
+
+<section class="model-cta">
+<div class="model-cta__body">
+<img alt="" class="model-cta__logo" src="https://b51bc417-3ee0-451a-a83b-8a681d027a96.selstorage.ru/public/fd1a3110bd545b0faa3774def8b2f16d.svg" />
+<div class="model-cta__heading">
+<h2 class="model-cta__title">Попробуйте DeepSeek V4.1 Flash 1017</h2>
+<p class="model-cta__text">
+В чате или по API — доступ из России за пару минут, оплата в рублях.
+</p>
+</div>
+<a data-turbo="false" class="uk-button custom-btn custom-btn_primary model-cta__button" href="/chat?models=deepseek%2Fdeepseek-v4.1-flash-1017"><i class="fi fi-chat-small model-cta__button-icon"></i>
+Открыть в чате
+</a></div>
+</section>
+
+</div>
+
+</main>
+<footer class="footer">
+<div class="footer__container footer__container_with-articles">
+<div class="footer__wrapper">
+<div class="footer__copyright">
+©
+<span class="footer__year">2026</span>
+<span class="footer__owner">ООО «Интер»</span>
+</div>
+<div class="footer__tg">
+<a class="footer__link uk-button animate-link" href="https://t.me/routerai_news">
+<span class="animate-line footer__block-with-icon">
+<i class="fi fi-paper-plane"></i>
+Новости RouterAI в Telegram
+</span>
+</a>
+</div>
+<div class="footer__links">
+<a class="footer__link uk-button animate-link" href="/terms"><span class="animate-line">Пользовательское соглашение</span>
+</a><a class="footer__link uk-button animate-link" href="/terms/privacy"><span class="animate-line">Политика конфиденциальности</span>
+</a><a class="footer__link uk-button animate-link" href="/terms/refund"><span class="animate-line">Возврат средств</span>
+</a><a class="footer__link uk-button animate-link" href="/glossary"><span class="animate-line">Глоссарий</span>
+</a></div>
+</div>
+</div>
+</footer>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" async>
+  (function() {
+    'use strict';
+
+    // Инициализация метрики
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.defer=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=105379267', 'ym');
+
+    function initMetrika() {
+      // Ждем загрузки ym
+      if (typeof ym === 'undefined') {
+        setTimeout(initMetrika, 100);
+        return;
+      }
+
+      ym(105379267, 'init', {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        accurateTrackBounce: true,
+        trackLinks: true
+      });
+
+
+    }
+
+    // Используем requestIdleCallback для отложенной инициализации
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(function() {
+        document.addEventListener("turbo:load", initMetrika);
+        // Запускаем сразу, если Turbo уже загружен
+        if (document.readyState === 'complete') {
+          initMetrika();
+        }
+      });
+    } else {
+      // Fallback для браузеров без requestIdleCallback
+      setTimeout(function() {
+        document.addEventListener("turbo:load", initMetrika);
+        if (document.readyState === 'complete') {
+          initMetrika();
+        }
+      }, 1);
+    }
+  })();
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105379267" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<div id="autodesk-chat-widget"></div>
+<script>
+  (function() {
+    function initAutoDeskChat() {
+      if (typeof AutoDeskChat !== 'undefined') {
+        AutoDeskChat.init({
+          apiUrl: 'https://chat.99p.ru/api/webchat',
+          channelId: 9,
+          apiKey: 'dt4n9VgNTuo34kibC42pTzzy_8n657fCkxVQG2Sksfc'
+        });
+      } else {
+        // Если скрипт еще не загружен, проверяем через небольшой интервал
+        setTimeout(initAutoDeskChat, 100);
+      }
+    }
+
+    // Запускаем инициализацию после загрузки DOM
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAutoDeskChat);
+    } else {
+      initAutoDeskChat();
+    }
+  })();
+</script>
+
+
+
+
+</body>
+</html>
